@@ -4,6 +4,8 @@
 
 This repository is that quiz. You moderate from one screen, with a timer on every question. The room answers from their phones, with no app and no sign-up. It runs serverless in your own AWS account, costs a few cents per session, and you can try it on your laptop first without an AWS account.
 
+**Want to use it with your team?** Jump to [Run it for your own team](#run-it-for-your-own-team): clone, add your questions, deploy to your AWS account and present.
+
 ![The presenter screen: a question with a countdown timer and four colour-coded answers](docs/screenshots/05-question-timer.png)
 
 ## What you get
@@ -43,42 +45,87 @@ The final podium, and the anonymous survey report:
 
 *The names, scores and survey answers in these screenshots come from a test run with made-up players.*
 
-## Try it on your laptop (no AWS account)
+## Run it for your own team
 
-You need Node.js 20.6 or later. There is nothing to install.
+Clone the repository, deploy it to your own AWS account, and run your own quizzes. Each deploy creates its own private copy: the data stays in your account, and nothing is shared with anyone else's deployment.
+
+### Before you start
+
+- **An AWS account,** and permission to create resources with CloudFormation in it: an IAM role, S3 buckets, a CloudFront distribution, a Lambda function, an API Gateway API and a DynamoDB table. An administrator profile works.
+- **The AWS CLI (v2)**, signed in. Run `aws configure` (access keys) or `aws configure sso` (IAM Identity Center).
+- **Git and a Bash shell.** On Windows, use Git Bash or WSL.
+- **Node.js 20.6 or later,** but only to try it locally and to run the tests. Deploying doesn't need it.
+
+**Using it at work?**
+
+- **Pick the right account.** Deploy into an AWS account your organisation allows for this kind of tool, and follow its cloud and data policies.
+- **Data:** the quiz collects only nicknames and answers. All of it stays in that account and is deleted after 14 days.
+- **Network:** players' phones must be able to reach the `cloudfront.net` and `execute-api` addresses. The presenter page also loads its QR code library from `cdnjs.cloudflare.com`.
+
+### Step 1: Get the code
+
+```bash
+git clone https://github.com/hvmathan/live-quiz-aws.git
+cd live-quiz-aws
+```
+
+### Step 2 (optional): Try it on your laptop
+
+This needs no AWS account and installs nothing.
 
 ```bash
 npm run dev
 ```
 
 - Open http://localhost:8787/host.html as the presenter, and pick a quiz.
-- Open http://localhost:8787/ in another window (or a phone-sized browser window) as a player, and enter the code.
+- Open http://localhost:8787/ in another window, or a phone-sized browser window, as a player, and enter the code.
 
-This runs the real Lambda handler from `api/` with an in-memory table in place of DynamoDB (see `local/`). Nothing is sent to AWS, and the data is gone when you stop the server.
+This runs the real Lambda handler from `api/`, with an in-memory table in place of DynamoDB (see `local/`). Nothing is sent to AWS, and the data is gone when you stop the server.
 
-To let phones on the same Wi-Fi join, run `HOST=0.0.0.0 npm run dev` and open the presenter screen through your computer's network IP address, so the QR code points to it.
+To let phones on the same Wi-Fi join, run `HOST=0.0.0.0 npm run dev`. Then open the presenter screen through your computer's network IP address, so the QR code points to it.
 
-## Deploy to AWS
+### Step 3: Add your questions
 
-You need the AWS CLI with a profile that can create the stack, and a Bash shell (on Windows, Git Bash or WSL).
+- **Write a quiz:** copy `api/quizzes/aws-basics.json` to a new file, such as `api/quizzes/team-quiz.json`. Give it its own `id` and `title`, and write your questions. All the fields are in [Write your own quiz](#write-your-own-quiz).
+- **Hide a sample:** set `"enabled": false` on any sample quiz you don't want to show.
 
-```bash
-./deploy.sh                                     # profile "default", region us-east-1
-AWS_PROFILE=me AWS_REGION=eu-west-1 ./deploy.sh # or choose your own
-```
+### Step 4: Deploy
 
-The script prints two links:
-
-- **Presenter:** `https://<id>.cloudfront.net/host.html`. Open it on the projector.
-- **Players:** `https://<id>.cloudfront.net/`. The QR code on the presenter screen opens it for them.
-
-The first deploy takes 5–10 minutes, because CloudFront takes a while to create. After that, a redeploy takes about a minute.
-
-To remove everything the quiz created:
+Check which account you're signed in to, then deploy:
 
 ```bash
-./teardown.sh
+aws sts get-caller-identity          # the account the quiz will be created in
+./deploy.sh                          # profile "default", region us-east-1, up to 30 players
 ```
+
+Or choose your own profile, Region and player limit:
+
+```bash
+AWS_PROFILE=my-profile AWS_REGION=eu-west-1 MAX_PLAYERS=50 ./deploy.sh
+```
+
+The first deploy takes 5–10 minutes, because CloudFront takes a while to create. At the end, the script prints three addresses:
+
+- **Presenter:** `https://<id>.cloudfront.net/host.html`
+- **Players:** `https://<id>.cloudfront.net/`
+- **API:** `https://<api-id>.execute-api.<region>.amazonaws.com`
+
+Optionally, check the deployment with a full test game: `node test/e2e.mjs <API address> aws-basics`.
+
+### Step 5: Run your session
+
+1. Open the **presenter** link on the projector or shared screen, and pick a quiz. A QR code and a 5-letter code appear.
+2. People scan the QR code, or open the players link and type the code, then pick a nickname.
+3. Press **Start**. Each question runs on its timer.
+4. Press →, Space or a presentation clicker to move on: reveal → leaderboard → next question → podium.
+5. At the end, click **Download results (CSV)**. For a survey, open the anonymous report and save it as a PDF.
+
+If the presenter tab closes, reopen the presenter link and click **Resume session**.
+
+### Step 6: Update it, or remove it
+
+- **Change questions:** edit the JSON files and run `./deploy.sh` again. It takes about a minute.
+- **Delete everything** the quiz created in your account: run `./teardown.sh`.
 
 ## Architecture
 
