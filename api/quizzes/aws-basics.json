@@ -1,0 +1,66 @@
+{
+  "id": "aws-basics",
+  "order": 1,
+  "enabled": true,
+  "title": "Serverless on AWS: warm-up",
+  "questions": [
+    {
+      "type": "choice",
+      "timeLimit": 20,
+      "text": "Which service runs your code without you managing any servers?",
+      "options": ["Amazon EC2", "AWS Lambda", "Amazon S3", "Amazon Route 53"],
+      "answer": 1,
+      "explain": "Lambda runs your function when a request or event arrives, and you pay per request."
+    },
+    {
+      "type": "choice",
+      "timeLimit": 20,
+      "text": "What does Amazon CloudFront do?",
+      "options": ["Stores files in buckets", "Runs containers", "Sends email", "Serves content from locations close to your users"],
+      "answer": 3,
+      "explain": "CloudFront is a content delivery network (CDN). It caches and serves content from edge locations, over HTTPS."
+    },
+    {
+      "type": "choice",
+      "timeLimit": 25,
+      "text": "A DynamoDB write must only succeed if the item doesn't exist yet. What do you use?",
+      "options": ["A condition expression", "A bigger table", "A scan before every write", "A longer Lambda timeout"],
+      "answer": 0,
+      "explain": "attribute_not_exists(...) in a condition expression makes the check and the write one atomic step."
+    },
+    {
+      "type": "choice",
+      "timeLimit": 20,
+      "points": 2,
+      "text": "What's the longest a single Lambda invocation can run?",
+      "options": ["1 minute", "5 minutes", "15 minutes", "1 hour"],
+      "answer": 2,
+      "explain": "The maximum timeout is 15 minutes. Longer jobs belong in Step Functions, ECS or Batch."
+    },
+    {
+      "type": "choice",
+      "timeLimit": 25,
+      "text": "A page on one domain calls an API on another domain. Which browser rule decides if that's allowed?",
+      "options": ["IAM", "DNS", "TLS", "CORS"],
+      "answer": 3,
+      "explain": "CORS (cross-origin resource sharing): the API's response headers tell the browser which other sites may call it."
+    },
+    {
+      "type": "choice",
+      "timeLimit": 20,
+      "text": "What is DynamoDB's TTL (time to live) for?",
+      "options": ["Limiting reads per second", "Deleting items automatically after a time you set", "Encrypting items", "Copying items to another Region"],
+      "answer": 1,
+      "explain": "You store an expiry timestamp on each item, and DynamoDB deletes it after that time, at no extra cost."
+    },
+    {
+      "type": "choice",
+      "timeLimit": 25,
+      "points": 2,
+      "text": "How do you keep an S3 bucket private but still serve its files through CloudFront?",
+      "options": ["Make the bucket public", "Use a NAT gateway", "Origin Access Control (OAC)", "S3 Transfer Acceleration"],
+      "answer": 2,
+      "explain": "With OAC, CloudFront signs its requests to S3, and the bucket policy allows only that one distribution."
+    }
+  ]
+}

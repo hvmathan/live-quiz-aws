@@ -1,0 +1,48 @@
+{
+  "id": "icebreaker",
+  "order": 2,
+  "enabled": true,
+  "title": "Icebreaker: general knowledge",
+  "questions": [
+    {
+      "type": "choice",
+      "timeLimit": 15,
+      "text": "How many hearts does an octopus have?",
+      "options": ["1", "2", "3", "4"],
+      "answer": 2,
+      "explain": "Three: two pump blood through the gills, one pumps it around the body."
+    },
+    {
+      "type": "choice",
+      "timeLimit": 15,
+      "text": "Which planet has the shortest day?",
+      "options": ["Mercury", "Earth", "Mars", "Jupiter"],
+      "answer": 3,
+      "explain": "Jupiter spins once in about 10 hours."
+    },
+    {
+      "type": "choice",
+      "timeLimit": 15,
+      "text": "Which continent has no native ant species?",
+      "options": ["Australia", "Antarctica", "Europe", "South America"],
+      "answer": 1,
+      "explain": "Antarctica. Ants live on every other continent."
+    },
+    {
+      "type": "choice",
+      "timeLimit": 15,
+      "text": "Roughly how long does sunlight take to reach Earth?",
+      "options": ["About 8 minutes", "About 8 seconds", "About 8 hours", "About 8 days"],
+      "answer": 0,
+      "explain": "About 8 minutes and 20 seconds, on average."
+    },
+    {
+      "type": "choice",
+      "timeLimit": 15,
+      "text": "What is the hardest natural material?",
+      "options": ["Gold", "Iron", "Quartz", "Diamond"],
+      "answer": 3,
+      "explain": "Diamond, at 10 on the Mohs scale."
+    }
+  ]
+}

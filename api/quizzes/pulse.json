@@ -1,0 +1,60 @@
+{
+  "id": "pulse",
+  "order": 3,
+  "enabled": true,
+  "kind": "survey",
+  "title": "Session pulse (anonymous)",
+  "reportTitle": "Session pulse",
+  "reportSubtitle": "Anonymous feedback from the room",
+  "questions": [
+    {
+      "type": "scale", "timeLimit": 30, "compare": "before",
+      "text": "Before this session, how confident were you building on AWS?",
+      "short": "Confidence before the session",
+      "options": ["1", "2", "3", "4", "5"],
+      "scaleLabels": ["Not at all", "Very confident"]
+    },
+    {
+      "type": "scale", "timeLimit": 30, "compare": "after",
+      "text": "And how confident are you now?",
+      "short": "Confidence now",
+      "options": ["1", "2", "3", "4", "5"],
+      "scaleLabels": ["Not at all", "Very confident"]
+    },
+    {
+      "type": "scale", "timeLimit": 30,
+      "text": "The pace of the session worked for me.",
+      "short": "The pace worked",
+      "options": ["1", "2", "3", "4", "5"],
+      "scaleLabels": ["Strongly disagree", "Strongly agree"]
+    },
+    {
+      "type": "scale", "timeLimit": 30,
+      "text": "The examples were relevant to my work.",
+      "short": "The examples were relevant",
+      "options": ["1", "2", "3", "4", "5"],
+      "scaleLabels": ["Strongly disagree", "Strongly agree"]
+    },
+    {
+      "type": "scale", "timeLimit": 30,
+      "text": "I could explain today's main idea to a colleague.",
+      "short": "I could explain the main idea",
+      "options": ["1", "2", "3", "4", "5"],
+      "scaleLabels": ["Strongly disagree", "Strongly agree"]
+    },
+    {
+      "type": "scale", "timeLimit": 30,
+      "headline": true,
+      "text": "I'd join another session like this one.",
+      "short": "I'd join another session",
+      "options": ["1", "2", "3", "4", "5"],
+      "scaleLabels": ["Strongly disagree", "Strongly agree"]
+    },
+    {
+      "type": "text", "timeLimit": 120, "maxLength": 600,
+      "text": "What's one thing you'll try after today?",
+      "short": "One thing to try after today",
+      "placeholder": "A sentence or two is plenty. Your name isn't shown in the report."
+    }
+  ]
+}

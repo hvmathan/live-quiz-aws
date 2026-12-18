@@ -1,0 +1,13 @@
+{
+  "name": "live-quiz-aws",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A serverless live quiz for meetings and workshops: QR join, timed questions, live leaderboard. S3 + CloudFront, API Gateway HTTP API + Lambda, DynamoDB.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "dev": "node --import ./local/register.mjs local/server.mjs",
+    "test:local": "node test/e2e.mjs http://localhost:8787 && node test/e2e.mjs http://localhost:8787 icebreaker && node test/survey.mjs http://localhost:8787"
+  }
+}
